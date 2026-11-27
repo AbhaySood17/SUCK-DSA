@@ -22,12 +22,7 @@ const authenticateToken = async (req, res, next) => {
       });
     }
 
-    if (!user.isVerified) {
-      return res.status(401).json({ 
-        error: "Email verify kar pehle, phir DSA seekhne aa! OTP check kar apne inbox mein 📧" 
-      });
-    }
-
+  
     req.user = user;
     next();
   } catch (error) {
